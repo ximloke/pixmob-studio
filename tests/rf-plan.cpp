@@ -49,10 +49,10 @@ int main() {
   uint32_t shortestIr = 0xFFFFFFFFu, longestIr = 0, latestIrStart = 0, matched = 0;
   const uint8_t envelopes[][3] = {{0, 1, 1}, {0, 4, 1}, {2, 3, 2}, {0, 6, 7}, {4, 3, 2}};
   for (const char* color = colors; *color; ++color) {
-    Levels levels;
+    Levels levels{};
     expect(colorLevels(*color, levels), "preset levels");
     for (int e = -1; e < int(sizeof(envelopes) / sizeof(envelopes[0])); ++e) {
-      Frame ir;
+      Frame ir{};
       uint8_t attack = RF_FLASH_ATTACK, sustain = RF_FLASH_SUSTAIN, release = RF_FLASH_RELEASE;
       bool built;
       if (e < 0) {
